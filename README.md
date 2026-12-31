@@ -11,7 +11,22 @@ Each skill works on its own. Both have **English and Chinese trigger description
 
 ## Install
 
-Run this in the project where you use your assistant. Choose the skills and agents you want when prompted.
+Choose one method per agent. Run the commands in your project directory, then start a new agent session.
+
+### With npm
+
+Install [ygo-skills](https://www.npmjs.com/package/ygo-skills) as a development dependency and copy both skills into your project's Codex skills directory.
+
+```sh
+npm install --save-dev --save-exact ygo-skills
+npx skills sync --agent codex --copy
+```
+
+For Claude Code, replace `codex` with `claude-code`. The [Skills CLI](https://github.com/vercel-labs/skills) scans `node_modules`, so review any skills it finds in other dependencies. After updating `ygo-skills`, run the sync command again to refresh the copies.
+
+### From GitHub
+
+Choose the skills and agents you want when prompted.
 
 ```sh
 npx skills add YGO-research/ygo-skills
@@ -24,14 +39,16 @@ npx skills add YGO-research/ygo-skills --skill ygo-duel-rules --agent codex --pr
 npx skills add YGO-research/ygo-skills --skill ygo-duel-strategy --agent claude-code --project --copy
 ```
 
-For manual installation, copy either directory under [`skills/`](https://github.com/YGO-research/ygo-skills/tree/main/skills) into your agent's skills folder. Keep `SKILL.md`, `references/` and `LICENSE.txt` together. Start a new session after installation.
+### From a release
+
+Download a single skill ZIP from the [latest GitHub Release](https://github.com/YGO-research/ygo-skills/releases/latest). Extract it into your agent's skills folder, keeping `SKILL.md`, `references/` and `LICENSE.txt` together inside the named skill directory.
 
 <details>
 <summary>Install from an npm tarball or a plugin archive</summary>
 
-Download and extract the `ygo-skills` artifact from a successful [package build](https://github.com/YGO-research/ygo-skills/actions/workflows/npm.yml), or build it locally with `npm ci --ignore-scripts` and `npm run build` in a checkout.
+Download the `.tgz` or the `ygo-skills-marketplace` ZIP from [GitHub Releases](https://github.com/YGO-research/ygo-skills/releases). Each release includes `SHA256SUMS` for verifying your downloads.
 
-**npm** — Copy the `.tgz` into your project and substitute its filename below. Review the skills discovered in your project dependencies before confirming.
+**npm tarball** — Copy the `.tgz` into your project and substitute its filename below.
 
 ```sh
 npm install --save-dev --save-exact ./ygo-skills-1.0.0.tgz
