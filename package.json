@@ -1,0 +1,44 @@
+{
+  "name": "ygo-skills",
+  "version": "1.0.0",
+  "description": "Two portable Yu-Gi-Oh! Agent Skills for OCG rules, rulings, deck building, combo planning and replay analysis.",
+  "homepage": "https://github.com/YGO-research/ygo-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YGO-research/ygo-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YGO-research/ygo-skills/issues"
+  },
+  "author": {
+    "name": "芝士小蓝",
+    "url": "https://space.bilibili.com/8947512"
+  },
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "agent-skills",
+    "yugioh",
+    "yu-gi-oh",
+    "ocg",
+    "deckbuilding",
+    "rulings"
+  ],
+  "files": [
+    "skills/*/SKILL.md",
+    "skills/*/LICENSE.txt",
+    "skills/*/references/**/*.md",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "node scripts/package.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "fflate": "0.8.4",
+    "tar": "8.2.3",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,39 @@
+name: Installation or packaging
+description: Report a missing skill, broken reference, duplicate entry or package issue.
+title: "[Install] "
+labels: ["installation"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal paths, access tokens and private registry URLs from any output you share.
+  - type: input
+    id: version
+    attributes:
+      label: Package version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Installation method
+      options:
+        - npm dependency and skills sync
+        - skills add
+        - Standalone ZIP or folder
+        - Plugin marketplace
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Operating system and agent version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Smallest reproduction
+      description: Include the command or UI steps, the expected entries and what you actually saw.
+    validations:
+      required: true

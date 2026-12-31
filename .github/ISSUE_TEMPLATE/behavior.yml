@@ -1,0 +1,45 @@
+name: Ruling or play decision
+description: Show a ruling, combo, handoff or deck-building decision that could be improved.
+title: "[Decision] "
+labels: ["gameplay"]
+body:
+  - type: markdown
+    attributes:
+      value: Use an anonymized example. Do not include real player IDs, credentials, hidden hands or private replay files. Report security issues privately.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill was available?
+      options:
+        - ygo-duel-rules
+        - ygo-duel-strategy
+        - Both
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Package version, host and model
+      placeholder: Version or commit, agent name, model if known
+  - type: textarea
+    id: position
+    attributes:
+      label: What was the question and what could the player see?
+      description: Include the format, turn, chain position and relevant card text. For deck questions, a small example is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: What did the agent say or do?
+      description: Mention which reference it read, if you know. Separate a proposed action from one actually taken.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What should change, and why?
+      description: A direct ruling URL, one changed condition or a different playable line is especially helpful.
+    validations:
+      required: true
