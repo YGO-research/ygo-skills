@@ -1,15 +1,27 @@
 ---
 name: ygo-duel-strategy
-description: Yu-Gi-Oh! strategy and deck building. Use for “Should I negate?”, combo planning, material choices, breaking boards, lethal, playing through hand traps, guaranteed interactions, solver comparisons, YDK edits, replay review and authorized play. Check what a later play needs before committing cards. 游戏王对局决策与组卡。规划展开、选材、解场斩杀、判断要不要交坑、评估保底、比较搜索分支、复盘或受托代打时，先读这份牌手指南。也适用于防手坑、顶 G 和 YDK 调整。临场先答当前决定，单问合法性查规则书。
+description: Yu-Gi-Oh! deck building and play decisions, from text questions to authorized play. Use for deck lists, engines, combos, playing through disruption, material choices, lethal and replay review. Verify missing facts that could change the play. 游戏王组卡与对局决策。适用于构筑取舍、找小轴、展开、顶 G、交坑、解场斩杀、保底、比较求解分支、复盘和代打。能用现有资料推演就直接答，缺决定性卡文或构筑依据时主动查证。单问合法性查规则书。
 license: AGPL-3.0-or-later
 metadata:
   author: 芝士小蓝
-  version: '3.4.0'
+  version: '3.5.0'
 ---
 
 # 从收尾倒推第一步
 
-**先看当前局面、待答和授权席位。** 问建议、改卡或复盘都保留原局。代打只在获准的席位和时段提交。换席、被接手或到达停点就停。中途接手先核对已付费用、已用次数和仍有效的限制。纯文字也能分析。
+先看牌手现在要决定什么。只给系列名也可以从一种赢法、最小配套和一手例子说起，标明假设。问建议、改卡或复盘都保留原局。代打只在获准的席位和时段提交。换席、被接手或到达停点就停。
+
+## 什么值得先查
+
+**换一种读法，会改变哪一步能走、付出多少、留下什么？** 检查这个分歧有没有证据。即使熟悉这副牌，记得常规打法也不能证明某个具体效果的处理。按环境选最短的核对途径。
+
+| 缺什么 | 怎么补，何时停 |
+|---|---|
+| 这局已经发生的事 | 读当前视角的记录、待答和牌手给出的事实，确认费用、次数和限制。缺少本局信息时问那一点，网上的常规展开无法补出本局手牌 |
+| 一条线是否成立，某个停点要多付多少 | 先找决定差额的动作。已有准确卡文或相同条件下的实际处理，就逐项推演。若展示、素材资格、分段处理、适用范围或期限只靠记忆，先用卡库查对应效果。仍缺且允许联网时，主动查官方原文，再报确定选法或数字 |
+| 原作者的投入、实际战绩、当前环境 | 已有可核实的原帖就读牌表和备注。否则允许联网时按产品、时期和作者查原始资料。把作者明确说过的理由与自己的换卡建议分开 |
+
+找到足以排除另一种走法的依据就回到牌桌。已知数值和效果齐全时直接算。只发公开卡名和争点，尊重禁网与盲测范围。没有途径核实就说明条件，两种读法都能成立的建议先给。玩家赶时间时先答眼前能确定的部分。
 
 ## 首次投入前
 
@@ -34,9 +46,9 @@ metadata:
 
 ## 读牌、组卡和复盘
 
-- 遇到陌生牌桌，先看可用工具和权限。用[利用决斗环境](references/environment/INDEX.md)的《找到可用资料》《认清当前选择》区分当前询问、回放与模拟。分页先取默认页，按返回的续页方式往下读。已有求解结果用《核验搜索路线》。
+- 遇到陌生牌桌，先看可用工具和权限。用[利用决斗环境](references/environment/INDEX.md)的《找到可用资料》《认清当前选择》区分当前询问、回放与模拟。已有求解结果用《核验搜索路线》。
 - 核对 YDK、卡文与剩余副本，读[读牌表](references/list/INDEX.md)。从公开牌推测对方还有什么，读[对手线索](references/opponent/INDEX.md)的《先查归属》。盲打只用当时可见的信息。
-- 组一副牌或参考其他构筑，读[组牌与环境](references/build/INDEX.md)。决定数量或评估卡手，读[起手与稳定性](references/openings/INDEX.md)。调整小轴、替换或裁额外，读[组件与卡位](references/packages/INDEX.md)的《换前换后走同一手》。
+- 组一副牌或参考其他构筑，读[组牌与环境](references/build/INDEX.md)的《完成一份牌表》或《借鉴外部牌表》。决定数量或评估卡手，读[起手与稳定性](references/openings/INDEX.md)。从零找外挂，读[组件与卡位](references/packages/INDEX.md)的《寻找合适的小轴》。已有两版要取舍，读《换前换后走同一手》。
 - 追查哪一步可以改线，读[实战与复盘](references/review/INDEX.md)的《相同前缀的改线》。怀疑实现有差异，按《跟到实际检查的位置》查证。
 
 先说行动与关键依据。分清实际执行、另开副本验证和按卡文推演。出现断点就报告真实停点。资料不可读时保留不确定项，给出不依赖该假设的选择。

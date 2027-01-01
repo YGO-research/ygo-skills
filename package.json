@@ -1,6 +1,6 @@
 {
   "name": "ygo-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Two portable Yu-Gi-Oh! Agent Skills for OCG rules, rulings, deck building, combo planning and replay analysis.",
   "homepage": "https://github.com/YGO-research/ygo-skills#readme",
   "repository": {

@@ -51,7 +51,7 @@ Download the `.tgz` or the `ygo-skills-marketplace` ZIP from [GitHub Releases](h
 **npm tarball** — Copy the `.tgz` into your project and substitute its filename below.
 
 ```sh
-npm install --save-dev --save-exact ./ygo-skills-1.0.0.tgz
+npm install --save-dev --save-exact ./ygo-skills-1.1.0.tgz
 npx skills sync --agent codex --copy
 ```
 
